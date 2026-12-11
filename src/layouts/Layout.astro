@@ -1,22 +1,37 @@
 ---
 // Import only what we need
 import redmonkLogo from "../assets/redmonk_logo2.png";
-import Base from "./Base.astro";
+import monkcastLogo from "../assets/monkcast_logo.png";
 import BuildMonitor from "../components/BuildMonitor.astro";
 import { Image } from "astro:assets";
+import { SHOW, SITE_URL } from "../utils/structuredData";
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: "website" | "article";
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "The MonkCast - Technology analysis and insights from the RedMonk team",
+  description = SHOW.description,
+  image,
+  type = "website",
+  jsonLd,
+  noindex = false,
 } = Astro.props;
----
 
-<Base>
+// build.format is 'file', so normalize "/foo.html" and "/index" to the served URL
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/index$/, "/") || "/";
+const canonicalUrl = new URL(path, SITE_URL).toString();
+const ogImage = new URL(image || monkcastLogo.src, SITE_URL).toString();
+const structuredData = jsonLd?.length
+  ? JSON.stringify({ "@context": "https://schema.org", "@graph": jsonLd }).replace(/</g, "\\u003c")
+  : undefined;
+---
 
 <!doctype html>
 <html lang="en">
@@ -29,6 +44,31 @@ const {
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="alternate" type="application/rss+xml" title={SHOW.name} href={SHOW.rssUrl} />
+    <meta property="og:site_name" content={SHOW.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@redmonk" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
+    <script>
+      // Strip /index.html from the address bar
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.location.pathname.endsWith("/index.html")) {
+          const newPath = window.location.pathname.replace("/index.html", "/");
+          window.history.replaceState({}, document.title, newPath);
+        }
+      });
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -85,7 +125,17 @@ const {
               The developer-focused industry analyst firm.
             </p>
           </div>
-          <div class="flex gap-4"></div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">The MonkCast</h3>
+            <nav aria-label="MonkCast site links">
+              <ul class="space-y-2 text-gray-300">
+                <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+                <li><a href="/episodes/page/1" class="hover:text-white transition-colors">All Episodes</a></li>
+                <li><a href="/media-kit" class="hover:text-white transition-colors">Media Kit</a></li>
+                <li><a href={SHOW.rssUrl} class="hover:text-white transition-colors">Podcast RSS Feed</a></li>
+              </ul>
+            </nav>
+          </div>
           <div>
             <h3 class="text-lg font-semibold mb-4">Follow RedMonk</h3>
             <nav aria-label="RedMonk social media links">
@@ -177,7 +227,6 @@ const {
   </body>
 </html>
 
-</Base>
 
 <style is:global>
   html {

@@ -269,7 +269,7 @@ export async function fetchPodcastFeed(url: string) {
       title: feed.title || 'The MonkCast',
       description: feed.description || 'Technology analysis and insights from the RedMonk team',
       link: feed.link || 'https://redmonk.com',
-      image: feed.image?.url || 'https://redmonk.com/wp-content/uploads/2018/07/Monkchips-1.jpg',
+      image: feed.image?.url || feed.itunes?.image || 'https://redmonk.com/wp-content/uploads/2018/07/Monkchips-1.jpg',
       itunesAuthor: feed.itunes?.author || 'RedMonk',
       episodes: await processEpisodesWithErrorBoundary(sortedItems, feed)
     };
@@ -344,7 +344,7 @@ async function processEpisodesWithErrorBoundary(items: any[], feed: any) {
             summary: stripHtml(item.summary || item.contentSnippet || ''),
             content: item.content || '',
             contentSnippet: stripHtml(item.contentSnippet || ''),
-            image: coverImage || normalizeImageUrl(item.image) || feed.image?.url || 'https://redmonk.com/wp-content/uploads/2018/07/Monkchips-1.jpg',
+            image: coverImage || normalizeImageUrl(item.image) || feed.image?.url || feed.itunes?.image || 'https://redmonk.com/wp-content/uploads/2018/07/Monkchips-1.jpg',
             season: item.season || '',
             episodeNumber: item.episodeNumber || '',
             guid: item.guid || `episode-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,

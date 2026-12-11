@@ -1,5 +1,11 @@
+# Serve everything from the canonical domain
+https://monkcast.netlify.app/* https://monkcast.com/:splat 301!
+
 # Redirect index.html to root URL
 /index.html / 301
+
+# The episode archive starts at page 1
+/episodes /episodes/page/1 301
 
 # Handle trailing slashes
 /episodes/* /episodes/:splat 301

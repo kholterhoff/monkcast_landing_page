@@ -4,6 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import ErrorBoundary from "../../components/ErrorBoundary.astro";
 import { fetchPodcastFeed, PODCAST_RSS_URL } from "../../services/rss";
 import type { Episode, Podcast } from "../../types";
+import { plainText, podcastEpisodeJsonLd } from "../../utils/structuredData";
 
 export async function getStaticPaths() {
   try {
@@ -119,11 +120,17 @@ const safeEpisode = {
   enclosureUrl: episode?.enclosure?.url || '',
   duration: episode?.duration || '',
 };
+
+const publishedDate = episode?.pubDate ? new Date(episode.pubDate) : undefined;
+const isoDate = publishedDate && !Number.isNaN(publishedDate.getTime()) ? publishedDate.toISOString() : undefined;
 ---
 
 <Layout
   title={`${safeEpisode.title} - The MonkCast`}
-  description={safeEpisode.summary}
+  description={plainText(safeEpisode.summary, 300)}
+  image={safeEpisode.image}
+  type="article"
+  jsonLd={isValidEpisode ? podcastEpisodeJsonLd(episode, safeEpisode.image) : undefined}
 >
   {/* Show error boundary if episode data is invalid */}
   {!isValidEpisode && (
@@ -200,13 +207,17 @@ const safeEpisode = {
         </div>
 
         <div class="w-full md:w-2/3">
-          <div class="mb-2 text-primary-400 font-medium">
-            Episode {safeEpisode.episodeNumber}
-          </div>
+          {safeEpisode.episodeNumber && (
+            <div class="mb-2 text-primary-400 font-medium">
+              Episode {safeEpisode.episodeNumber}
+            </div>
+          )}
           <h1 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">
             {safeEpisode.title}
           </h1>
-          <div class="text-gray-200 mb-6">{safeEpisode.formattedDate}</div>
+          <div class="text-gray-200 mb-6">
+            {isoDate ? <time datetime={isoDate}>{safeEpisode.formattedDate}</time> : safeEpisode.formattedDate}
+          </div>
 
           {/* Removed PodcastPlayer - Riverside doesn't provide embeddable player */}
           {hasAudioContent && (
@@ -286,6 +297,17 @@ const safeEpisode = {
           )
         }
       </div>
+
+      {safeEpisode.redmonkUrl && (
+        <p class="mt-8">
+          <a
+            href={safeEpisode.redmonkUrl}
+            class="text-primary-600 font-semibold hover:underline"
+          >
+            Watch the video and read the full transcript on RedMonk
+          </a>
+        </p>
+      )}
 
       <div class="mt-12 border-t border-gray-200 pt-8">
         <h3 class="text-xl font-bold mb-4 text-secondary-900">

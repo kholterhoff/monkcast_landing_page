@@ -7,7 +7,7 @@ export default defineConfig({
   // Add these to fix the URL issue
   trailingSlash: 'never',
   output: 'static',
-  site: 'https://monkcast.netlify.app',
+  site: 'https://monkcast.com',
   build: {
     format: 'file',
     // Enable incremental builds

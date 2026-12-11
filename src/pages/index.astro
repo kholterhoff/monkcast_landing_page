@@ -10,6 +10,7 @@ import Welcome from '../components/Welcome.astro';
 import Hosts from '../components/Hosts.astro';
 import { fetchPodcastFeed, PODCAST_RSS_URL } from '../services/rss';
 import type { Episode, Podcast } from '../types';
+import { podcastSeriesJsonLd } from '../utils/structuredData';
 
 // Fetch podcast data with incremental build support
 let podcast: Podcast;
@@ -61,7 +62,11 @@ try {
 }
 ---
 
-<Layout title="The MonkCast - Technology analysis from RedMonk">
+<Layout
+  title="The MonkCast - The Developer-Focused Podcast from RedMonk"
+  image={podcast.image}
+  jsonLd={podcastSeriesJsonLd(podcast.image)}
+>
   <Hero podcast={podcast} />
   
   <!-- Removed PodcastPlayer section - Riverside doesn't provide embeddable player -->

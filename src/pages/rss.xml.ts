@@ -107,7 +107,7 @@ export async function GET(context: AstroContext) {
           title,
           description,
           pubDate: new Date(episode.pubDate),
-          link: episode.link || `${site}/episodes/${episode.guid}`,
+          link: episode.link || new URL(`/episodes/${episode.guid}`, site).toString(),
           guid: episode.guid
         };
       } catch (error) {
@@ -116,7 +116,7 @@ export async function GET(context: AstroContext) {
           title: 'Episode Processing Error',
           description: 'This episode could not be processed correctly.',
           pubDate: new Date(),
-          link: `${site}/episodes/error`,
+          link: new URL('/episodes/error', site).toString(),
           guid: `error-${Date.now()}`
         };
       }
