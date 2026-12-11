@@ -5,7 +5,7 @@ https://monkcast.netlify.app/* https://monkcast.com/:splat 301!
 /index.html / 301
 
 # The episode archive starts at page 1
-/episodes /episodes/page/1 301
+/episodes /episodes/page/1 301!
 
 # Handle trailing slashes
 /episodes/* /episodes/:splat 301
