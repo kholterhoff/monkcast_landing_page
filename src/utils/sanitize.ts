@@ -46,7 +46,10 @@ export function stripHtml(html: string): string {
   if (!html) return '';
   
   return html
-    // Remove HTML tags
+    // Line breaks and block-level tags separate words, so keep a space there
+    // (otherwise "</p><p>" glues sentences together: "models.IBM is…")
+    .replace(/<(br|\/?(p|div|li|ul|ol|h[1-6]|blockquote|tr|td|th))\b[^>]*>/gi, ' ')
+    // Remove remaining (inline) HTML tags
     .replace(/<[^>]*>/g, '')
     // Decode common HTML entities
     .replace(/&nbsp;/g, ' ')
