@@ -23,12 +23,12 @@ const hostImages = {
   <nav class="media-kit-nav" aria-label="Media kit sections">
     <div class="nav-links" id="nav-menu" data-section-nav>
       <a href="#positioning" aria-current="true"><span class="nav-index">01</span><span>About</span></a>
-      <a href="#numbers"><span class="nav-index">02</span><span>The Numbers</span></a>
-      <a href="#geography"><span class="nav-index">03</span><span>Geography</span></a>
-      <a href="#hosts"><span class="nav-index">04</span><span>Show Hosts</span></a>
+      <a href="#numbers"><span class="nav-index">02</span><span class="label-long">The Numbers</span><span class="label-short">Numbers</span></a>
+      <a href="#geography"><span class="nav-index">03</span><span class="label-long">Geography</span><span class="label-short">Geo</span></a>
+      <a href="#hosts"><span class="nav-index">04</span><span class="label-long">Show Hosts</span><span class="label-short">Hosts</span></a>
       <a href="#channels"><span class="nav-index">05</span><span>Channels</span></a>
-      <a href="#opportunities"><span class="nav-index">06</span><span>Sponsorship</span></a>
-      <a href="/" class="nav-home-link">Return to MonkCast</a>
+      <a href="#opportunities"><span class="nav-index">06</span><span class="label-long">Sponsorship</span><span class="label-short">Sponsor</span></a>
+      <a href="/" class="nav-home-link" aria-label="Return to MonkCast"><span class="nav-index nav-home-arrow" aria-hidden="true">&larr;</span><span class="label-long">Return to MonkCast</span><span class="label-short">Home</span></a>
     </div>
   </nav>
 
@@ -197,8 +197,9 @@ const hostImages = {
         </div>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center gap-6 md:gap-12 pt-5 border-t border-gray-200" role="group" aria-label="Map key">
-        <div class="section-kicker font-mono text-xs uppercase tracking-widest">Key</div>
+      <div class="mt-6 flex items-center gap-6 md:gap-12 pt-5 border-t border-gray-200" role="group" aria-label="Map key">
+        <div class="section-kicker font-mono text-xs uppercase tracking-widest shrink-0">Key</div>
+        <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-12">
         <div class="flex items-center gap-3">
           <span class="legend-swatch is-yt" aria-hidden="true"></span>
           <div class="font-mono text-xs leading-tight">
@@ -212,6 +213,7 @@ const hostImages = {
             <div class="text-secondary-900">Spotify + Apple Podcasts</div>
             <div class="text-secondary-500 text-[10px] mt-1 uppercase">Streams by country · last 12 mo</div>
           </div>
+        </div>
         </div>
       </div>
       <div class="sr-only" id="geo-text-summary"></div>
@@ -559,6 +561,10 @@ const hostImages = {
   .nav-links a.nav-home-link::after {
     display: none;
   }
+  .label-short,
+  .nav-home-arrow {
+    display: none;
+  }
   #positioning,
   #numbers,
   #geography,
@@ -585,14 +591,9 @@ const hostImages = {
       padding-bottom: 82px;
     }
     .nav-links {
-      grid-template-columns: repeat(6, minmax(82px, 1fr)) minmax(150px, 1.35fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.4fr);
       gap: 2px;
       padding: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar {
-      display: none;
     }
     .nav-links a {
       grid-template-columns: 1fr;
@@ -610,12 +611,28 @@ const hostImages = {
     .nav-index {
       font-size: 9px;
     }
-    .nav-home-link {
-      margin-top: 0;
+    .nav-links a {
+      gap: 4px;
+      min-width: 0;
+    }
+    .nav-links a.nav-home-link {
+      display: grid;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 4px;
+      min-height: 44px;
+      margin: 0 0 0 4px;
+      padding: 8px 4px;
       border-top: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 6px;
-      padding: 8px 10px;
-      text-align: center;
+      font-size: 9px;
+      line-height: 1.15;
+      white-space: normal;
+    }
+    .nav-home-arrow {
+      display: inline;
+      color: rgba(255, 255, 255, 0.55);
     }
     #positioning,
     #numbers,
@@ -633,7 +650,21 @@ const hostImages = {
       left: 8px;
     }
     .nav-links {
-      grid-template-columns: repeat(6, minmax(82px, 1fr)) minmax(156px, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 1px;
+      padding: 4px;
+    }
+    .nav-links a,
+    .nav-links a.nav-home-link {
+      padding: 8px 1px;
+      font-size: 8px;
+      letter-spacing: 0.02em;
+    }
+    .label-long {
+      display: none;
+    }
+    .label-short {
+      display: inline;
     }
   }
 
