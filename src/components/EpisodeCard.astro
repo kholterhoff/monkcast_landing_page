@@ -2,17 +2,22 @@
 import { Image } from "astro:assets";
 import monkcastLogo from "../assets/monkcast_logo.png";
 import type { Episode } from '../types';
+import { coverSrcset } from '../utils/coverImages';
 
 interface Props {
   episode: Episode;
   featured?: boolean;
   /** Heading level for the episode title, so it fits the page's outline */
   headingLevel?: 'h2' | 'h3';
+  /** Load the cover right away (for cards visible without scrolling) */
+  priority?: boolean;
 }
 
-const { episode, featured = false, headingLevel = 'h3' } = Astro.props as Props;
+const { episode, featured = false, headingLevel = 'h3', priority = false } = Astro.props as Props;
 const Heading = headingLevel;
 const episodePath = `/episodes/${episode.guid}`;
+
+const srcset = coverSrcset(episode.image);
 ---
 
 <article
@@ -23,11 +28,15 @@ const episodePath = `/episodes/${episode.guid}`;
       {typeof episode.image === 'string' && episode.image ? (
         <img
           src={episode.image}
+          srcset={srcset}
+          sizes={featured ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
           alt={`${episode.title} - Cover Art`}
           class="w-full h-full object-cover"
-          width={300}
-          height={300}
-          loading="lazy"
+          width={1115}
+          height={627}
+          loading={priority ? "eager" : "lazy"}
+          fetchpriority={priority ? "high" : undefined}
+          decoding="async"
         />
       ) : (
         <div class="w-full h-full bg-gradient-to-br from-black via-secondary-900 to-secondary-800 flex items-center justify-center p-8">
@@ -45,7 +54,7 @@ const episodePath = `/episodes/${episode.guid}`;
         <div class="w-full">
           <div class="flex justify-start items-start text-white">
             {featured && (
-              <span class="bg-primary-500 text-xs font-medium px-2 py-1 rounded-full">
+              <span class="bg-primary-600 text-xs font-medium px-2 py-1 rounded-full">
                 New Episode
               </span>
             )}
@@ -71,7 +80,7 @@ const episodePath = `/episodes/${episode.guid}`;
         target="_blank"
         rel="noopener noreferrer"
         class="btn px-4 py-2 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-500 to-primary-600 text-white rounded-md flex items-center gap-1 transition-all hover:shadow-lg border border-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-        aria-label={`Listen to ${episode.title}`}
+        aria-label={`Listen now: ${episode.title}`}
       >
         Listen Now
         <svg

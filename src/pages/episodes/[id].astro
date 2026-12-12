@@ -5,6 +5,7 @@ import ErrorBoundary from "../../components/ErrorBoundary.astro";
 import { fetchPodcastFeed, PODCAST_RSS_URL } from "../../services/rss";
 import type { Episode, Podcast } from "../../types";
 import { plainText, podcastEpisodeJsonLd } from "../../utils/structuredData";
+import { coverSrcset } from '../../utils/coverImages';
 
 export async function getStaticPaths() {
   try {
@@ -196,9 +197,12 @@ const isoDate = publishedDate && !Number.isNaN(publishedDate.getTime()) ? publis
           >
             <img
               src={safeEpisode.image}
+              srcset={coverSrcset(safeEpisode.image)}
+              sizes="(min-width: 768px) 33vw, 100vw"
               alt={safeEpisode.title}
-              width={600}
-              height={400}
+              width={1115}
+              height={627}
+              fetchpriority="high"
               class="w-full h-auto rounded-md"
               loading="eager"
               onerror="this.src='https://redmonk.com/wp-content/uploads/2018/07/Monkchips-1.jpg'"
@@ -230,7 +234,6 @@ const isoDate = publishedDate && !Number.isNaN(publishedDate.getTime()) ? publis
             <button
               type="button"
               class="glass text-white flex items-center gap-2 px-4 py-2 rounded-md hover:bg-white/20 transition-all border border-white/20 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-              aria-label="Share this episode"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

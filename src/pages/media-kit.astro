@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import monkcastLogo from '../assets/monkcast_logo.png';
 import redmonkLogo from '../assets/redmonk_logo.png';
 import stephen from '../assets/analysts/stephen.png';
@@ -8,11 +8,14 @@ import james from '../assets/analysts/james.png';
 import rachel from '../assets/analysts/rachel.png';
 import kate from '../assets/analysts/kate.png';
 
+// Small WebP versions of the analyst photos (the PNGs are 100-150 KB each)
+const toWebp = async (src: ImageMetadata) =>
+  (await getImage({ src, width: 300, height: 300, format: 'webp', quality: 80 })).src;
 const hostImages = {
-  stephen: stephen.src,
-  james: james.src,
-  rachel: rachel.src,
-  kate: kate.src,
+  stephen: await toWebp(stephen),
+  james: await toWebp(james),
+  rachel: await toWebp(rachel),
+  kate: await toWebp(kate),
 };
 ---
 
@@ -28,7 +31,7 @@ const hostImages = {
       <a href="#hosts"><span class="nav-index">04</span><span class="label-long">Show Hosts</span><span class="label-short">Hosts</span></a>
       <a href="#channels"><span class="nav-index">05</span><span>Channels</span></a>
       <a href="#opportunities"><span class="nav-index">06</span><span class="label-long">Sponsorship</span><span class="label-short">Sponsor</span></a>
-      <a href="/" class="nav-home-link" aria-label="Return to MonkCast"><span class="nav-index nav-home-arrow" aria-hidden="true">&larr;</span><span class="label-long">Return to MonkCast</span><span class="label-short">Home</span></a>
+      <a href="/" class="nav-home-link"><span class="nav-index nav-home-arrow" aria-hidden="true">&larr;</span><span class="label-long">Return to MonkCast</span><span class="label-short">Home</span></a>
     </div>
   </nav>
 
@@ -46,7 +49,7 @@ const hostImages = {
       <div class="flex flex-wrap items-baseline justify-between gap-4 mb-10 md:mb-16 font-mono text-xs uppercase tracking-widest text-gray-300">
         <span><span class="text-white font-bold">Media Kit</span> &nbsp;/&nbsp; The MonkCast</span>
         <span class="flex items-center gap-2">
-          A <img src={redmonkLogo.src} alt="RedMonk" class="inline-block h-4 w-auto" /> Production
+          A <Image src={redmonkLogo} alt="RedMonk" width={47} height={16} densities={[1, 2]} format="webp" class="inline-block h-4 w-auto" /> Production
         </span>
         <span id="last-updated">Updated —</span>
       </div>
@@ -151,17 +154,20 @@ const hostImages = {
 
       <!-- Spotlight foot stats -->
       <div class="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-        <a href="https://youtube.com/shorts/dAkit6m28Xs" target="_blank" rel="noopener" class="spotlight-card hover-lift" aria-label="Watch the most-liked short, Bare Metal Observability, on YouTube. Opens in a new tab.">
+        <a href="https://youtube.com/shorts/dAkit6m28Xs" target="_blank" rel="noopener" class="spotlight-card hover-lift">
           <div class="spotlight-num">1.2K</div>
           <div class="spotlight-label">Most-liked short<br /><span>Bare Metal Observability</span></div>
+          <span class="sr-only">(opens YouTube in a new tab)</span>
         </a>
-        <a href="https://youtube.com/shorts/XL9c0KI0XOA" target="_blank" rel="noopener" class="spotlight-card hover-lift" aria-label="Watch the most-viewed short, Seth Webster on native app development, on YouTube. Opens in a new tab.">
+        <a href="https://youtube.com/shorts/XL9c0KI0XOA" target="_blank" rel="noopener" class="spotlight-card hover-lift">
           <div class="spotlight-num">56.4K</div>
           <div class="spotlight-label">Most-viewed short<br /><span>Seth Webster on native app development</span></div>
+          <span class="sr-only">(opens YouTube in a new tab)</span>
         </a>
-        <a href="https://youtu.be/Si7sMLr9hKw" target="_blank" rel="noopener" class="spotlight-card hover-lift" aria-label="Watch the most-viewed episode, Expo and the React Foundation, on YouTube. Opens in a new tab.">
+        <a href="https://youtu.be/Si7sMLr9hKw" target="_blank" rel="noopener" class="spotlight-card hover-lift">
           <div class="spotlight-num">12.2K</div>
           <div class="spotlight-label">Most-viewed episode<br /><span>Expo and the React Foundation</span></div>
+          <span class="sr-only">(opens YouTube in a new tab)</span>
         </a>
       </div>
     </div>
@@ -784,7 +790,7 @@ const hostImages = {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url('/world-map.png');
+    background-image: url('/world-map.webp');
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;

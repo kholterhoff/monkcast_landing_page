@@ -28,9 +28,13 @@ const { podcast } = Astro.props as Props;
         </h1>
         <div class="flex items-center gap-1 justify-center lg:justify-start">
           <span style="color: #fe0000; font-weight: 900;font-size: 18px;">A</span>
-          <img
-            src={redmonkLogo.src}
+          <Image
+            src={redmonkLogo}
             alt="RedMonk"
+            width={88}
+            height={30}
+            densities={[1, 2]}
+            format="webp"
             style="height: 30px; width: auto;"
             loading="eager"
           />
@@ -69,7 +73,7 @@ const { podcast } = Astro.props as Props;
             class="flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all hover:scale-110 border border-white/20"
             aria-label="Listen on Spotify"
           >
-            <img src={spotify.src} alt="" aria-hidden="true" width="24" height="24" />
+            <Image src={spotify} alt="" aria-hidden="true" width={24} height={24} densities={[1, 2]} format="webp" />
           </a>
           
           <a
@@ -79,7 +83,7 @@ const { podcast } = Astro.props as Props;
             class="flex items-center justify-center w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all hover:scale-110 border border-white/20"
             aria-label="Listen on Apple Podcasts"
           >
-            <img src={applePodcast.src} alt="" aria-hidden="true" width="24" height="24" />
+            <Image src={applePodcast} alt="" aria-hidden="true" width={24} height={24} densities={[1, 2]} format="webp" />
           </a>
         </div>
       </div>
@@ -89,13 +93,16 @@ const { podcast } = Astro.props as Props;
           <div
             class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full overflow-hidden shadow-2xl border-4 border-white/20 hover-lift backdrop-blur-sm bg-white/5 floating-animation"
           >
-          <img
-            src={monkcastLogo.src}
+          <Image
+            src={monkcastLogo}
             alt="The MonkCast Podcast Cover"
-            width="320"
-            height="320"
+            width={320}
+            height={320}
+            densities={[1, 2]}
+            format="webp"
             class="w-full h-full object-contain"
             loading="eager"
+            fetchpriority="high"
           />
           </div>
         </div>

@@ -1,3 +1,7 @@
+---
+const VIDEO_ID = "vHhmWdcxWds";
+---
+
 <section
   class="py-16 md:py-16 bg-gradient-to-br from-gray-900 to-black text-white relative overflow-hidden"
   aria-labelledby="youtube-heading"
@@ -15,16 +19,28 @@
       <div
         class="aspect-video bg-gray-100 rounded-xl overflow-hidden shadow-2xl border border-gray-800"
       >
-        <iframe
-          width="100%"
-          height="100%"
-          src="https://www.youtube.com/embed/vHhmWdcxWds"
-          title="The MonkCast - Watch on YouTube"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="lazy"
-          class="w-full h-full"></iframe>
+        <!-- Lightweight facade: the YouTube player (~1 MB of scripts plus
+             tracking cookies) only loads when someone presses play. -->
+        <button
+          type="button"
+          class="yt-facade group relative w-full h-full block"
+          data-video-id={VIDEO_ID}
+          aria-label="Play video: The MonkCast on YouTube"
+        >
+          <img
+            src={`https://i.ytimg.com/vi_webp/${VIDEO_ID}/hqdefault.webp`}
+            alt=""
+            width="480"
+            height="360"
+            decoding="async"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <span class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" aria-hidden="true"></span>
+          <svg class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-12 md:w-20 md:h-14 drop-shadow-lg" viewBox="0 0 68 48" aria-hidden="true">
+            <path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00" class="group-hover:fill-[#cc0000]"></path>
+            <path d="M45 24 27 14v20" fill="#fff"></path>
+          </svg>
+        </button>
       </div>
     </div>
 
@@ -39,3 +55,18 @@
     </a>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".yt-facade").forEach((button) => {
+    button.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.videoId}?autoplay=1`;
+      iframe.title = "The MonkCast - Watch on YouTube";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.className = "w-full h-full";
+      button.replaceWith(iframe);
+      iframe.focus();
+    }, { once: true });
+  });
+</script>

@@ -137,8 +137,8 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
       {episodes.length > 0 ? (
         <>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
-            {episodes.map((episode: Episode) => (
-              <EpisodeCard episode={episode} headingLevel="h2" />
+            {episodes.map((episode: Episode, index: number) => (
+              <EpisodeCard episode={episode} headingLevel="h2" priority={index < 4} />
             ))}
           </div>
 

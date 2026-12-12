@@ -1,5 +1,19 @@
 ---
-// Import host images if needed
+import { getImage } from "astro:assets";
+import stephenPhoto from "../assets/analysts/stephen.png";
+import jamesPhoto from "../assets/analysts/james.png";
+import rachelPhoto from "../assets/analysts/rachel.png";
+import katePhoto from "../assets/analysts/kate.png";
+
+// Serve the host photos as small WebP files instead of the original PNGs
+const toWebp = async (src: ImageMetadata) =>
+  (await getImage({ src, width: 300, height: 300, format: "webp", quality: 80 })).src;
+const photos = {
+  stephen: await toWebp(stephenPhoto),
+  james: await toWebp(jamesPhoto),
+  rachel: await toWebp(rachelPhoto),
+  kate: await toWebp(katePhoto),
+};
 ---
 
 <section id="hosts-section" class="py-24 bg-gradient-to-b from-gray-50 to-white" aria-labelledby="hosts-heading">
@@ -9,8 +23,8 @@
 		</div>
 		<div class="hosts-container">
 		<!-- Stephen O'Grady -->
-		<div class="host-card box" role="button" tabindex="0" aria-expanded="false" aria-label="Stephen O'Grady - click to read full bio">
-			<div class="host-image stephen" role="img" aria-label="Photo of Stephen O'Grady"></div>
+		<div class="host-card box" role="button" tabindex="0" aria-expanded="false">
+			<div class="host-image stephen" style={`background-image: url(${photos.stephen})`} role="img" aria-label="Photo of Stephen O'Grady"></div>
 			<h3>Stephen O'Grady</h3>
 			<p>
 				Stephen O'Grady is an industry analyst with RedMonk. James and
@@ -97,8 +111,8 @@
 		</div>
 
 		<!-- James Governor -->
-		<div class="host-card box" role="button" tabindex="0" aria-expanded="false" aria-label="James Governor - click to read full bio">
-			<div class="host-image james" role="img" aria-label="Photo of James Governor"></div>
+		<div class="host-card box" role="button" tabindex="0" aria-expanded="false">
+			<div class="host-image james" style={`background-image: url(${photos.james})`} role="img" aria-label="Photo of James Governor"></div>
 			<h3>James Governor</h3>
 			<p>
 				Co-founder of RedMonk. Industry analyst covering software
@@ -186,8 +200,8 @@
 		</div>
 
 		<!-- Rachel Stephens -->
-		<div class="host-card box" role="button" tabindex="0" aria-expanded="false" aria-label="Rachel Stephens - click to read full bio">
-			<div class="host-image rachel" role="img" aria-label="Photo of Rachel Stephens"></div>
+		<div class="host-card box" role="button" tabindex="0" aria-expanded="false">
+			<div class="host-image rachel" style={`background-image: url(${photos.rachel})`} role="img" aria-label="Photo of Rachel Stephens"></div>
 			<h3>Rachel Stephens</h3>
 			<p>
 				Rachel Stephens is a Research Director with RedMonk and has been
@@ -273,8 +287,8 @@
 		</div>
 
 		<!-- Kate Holterhoff -->
-		<div class="host-card box" role="button" tabindex="0" aria-expanded="false" aria-label="Kate Holterhoff - click to read full bio">
-			<div class="host-image kate" role="img" aria-label="Photo of Kate Holterhoff"></div>
+		<div class="host-card box" role="button" tabindex="0" aria-expanded="false">
+			<div class="host-image kate" style={`background-image: url(${photos.kate})`} role="img" aria-label="Photo of Kate Holterhoff"></div>
 			<h3>Kate Holterhoff</h3>
 			<p>
 				Kate Holterhoff, a senior industry analyst with RedMonk, has a
@@ -412,21 +426,9 @@
 		z-index: -1;
 	}
 
-	.stephen {
-		background-image: url("../assets/analysts/stephen.png");
-	}
 
-	.james {
-		background-image: url("../assets/analysts/james.png");
-	}
 
-	.rachel {
-		background-image: url("../assets/analysts/rachel.png");
-	}
 
-	.kate {
-		background-image: url("../assets/analysts/kate.png");
-	}
 
 	.host-card h3 {
 		margin: 0 0 10px;
