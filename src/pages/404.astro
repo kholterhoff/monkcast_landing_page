@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+import EpisodeCard from "../components/EpisodeCard.astro";
+import { fetchPodcastFeed, PODCAST_RSS_URL } from "../services/rss";
+import type { Episode, Podcast } from "../types";
+
+// Netlify serves dist/404.html for any URL that doesn't exist.
+let latest: Episode[] = [];
+try {
+  const podcast = (await fetchPodcastFeed(PODCAST_RSS_URL)) as Podcast;
+  latest = (podcast?.episodes || []).filter((e) => e?.guid && e?.title).slice(0, 3);
+} catch (error) {
+  console.error("404 page: could not load latest episodes", error);
+}
+---
+
+<Layout
+  title="Page Not Found - The MonkCast"
+  description="This page doesn't exist. Browse the latest episodes of The MonkCast, RedMonk's podcast for developers."
+  noindex
+>
+  <section class="bg-gradient-to-br from-black via-secondary-900 to-secondary-800 text-white py-20 md:py-28">
+    <div class="container mx-auto px-4 text-center">
+      <p class="font-mono text-sm uppercase tracking-widest text-primary-400 mb-4">404 · Page not found</p>
+      <h1 class="text-4xl md:text-6xl font-bold mb-6">This episode isn't on the air.</h1>
+      <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+        The page you're looking for has moved or never existed. Try one of these instead.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="/" class="px-6 py-3 rounded-md bg-primary-500 hover:bg-primary-600 text-white font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Home</a>
+        <a href="/episodes/page/1" class="px-6 py-3 rounded-md border border-white/40 hover:bg-white/10 text-white font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white">All episodes</a>
+        <a href="/media-kit" class="px-6 py-3 rounded-md border border-white/40 hover:bg-white/10 text-white font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white">Media kit</a>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="py-16 bg-gradient-to-b from-gray-50 to-white" aria-labelledby="latest-heading">
+      <div class="container mx-auto px-4">
+        <h2 id="latest-heading" class="text-3xl font-bold mb-8 text-center text-secondary-900">Latest episodes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {latest.map((episode) => <EpisodeCard episode={episode} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

@@ -8,6 +8,9 @@ export const SHOW = {
   name: 'The MonkCast',
   description:
     'The MonkCast is the podcast from RedMonk, the developer-focused industry analyst firm. RedMonk analysts talk with the leaders and practitioners shaping software about AI, open source, cloud, DevOps, security, observability, developer experience and more.',
+  // Search results cut descriptions off around 155 characters
+  metaDescription:
+    "RedMonk's podcast for developers. Analysts talk with the people shaping software about AI, open source, cloud, DevOps, security and developer experience.",
   url: SITE_URL,
   rssUrl: 'https://api.riverside.fm/hosting/tBthkY3f.rss',
   sameAs: [

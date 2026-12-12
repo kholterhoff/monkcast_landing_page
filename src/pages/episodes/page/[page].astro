@@ -84,7 +84,9 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
 ---
 
 <Layout
-  title={`Episodes - Page ${currentPage} - The MonkCast`}
+  title={currentPage === 1
+    ? `All Episodes - The MonkCast, RedMonk's Developer Podcast`
+    : `All Episodes, Page ${currentPage} of ${totalPages} - The MonkCast`}
   description={`Browse all ${totalEpisodes} episodes of The MonkCast, RedMonk's podcast on software, developers, AI and open source. Page ${currentPage} of ${totalPages}.`}
 >
   <div class="bg-gradient-to-b from-secondary-900 via-secondary-800 to-secondary-700 text-white py-16 relative overflow-hidden">
@@ -136,7 +138,7 @@ const pageNumbers = getPageNumbers(currentPage, totalPages);
         <>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
             {episodes.map((episode: Episode) => (
-              <EpisodeCard episode={episode} />
+              <EpisodeCard episode={episode} headingLevel="h2" />
             ))}
           </div>
 

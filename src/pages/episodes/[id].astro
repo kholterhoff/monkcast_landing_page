@@ -127,7 +127,7 @@ const isoDate = publishedDate && !Number.isNaN(publishedDate.getTime()) ? publis
 
 <Layout
   title={`${safeEpisode.title} - The MonkCast`}
-  description={plainText(safeEpisode.summary, 300)}
+  description={plainText(safeEpisode.summary, 155)}
   image={safeEpisode.image}
   type="article"
   jsonLd={isValidEpisode ? podcastEpisodeJsonLd(episode, safeEpisode.image) : undefined}
